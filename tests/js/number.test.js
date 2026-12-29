@@ -46,4 +46,10 @@ describe('KoreNumber (form/number.js)', () => {
         expect(n._clamp(5)).toBe(5);
         expect(n._clamp(null)).toBeNull();
     });
+
+    it('sin decimales, el punto de miles no es un separador decimal', () => {
+        expect(makeNumber({ locale: 'es', precision: 0 })._parse('12.500')).toBe(12500);
+        expect(makeNumber({ locale: 'es-CL', currency: 'CLP', precision: 0 })._parse('$12.500')).toBe(12500);
+        expect(makeNumber({ locale: 'en-US', precision: 0 })._parse('12,500')).toBe(12500);
+    });
 });

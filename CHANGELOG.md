@@ -19,6 +19,8 @@ y el proyecto usa [Semantic Versioning](https://semver.org/lang/es/).
 - **El iPhone hacía zoom al entrar en un campo**, y no lo deshacía al salir: Safari lo hace con letra de menos de 16 px, y los tamaños `sm` y `md` son de 12 y 14. Con puntero táctil todos los campos suben a 16 px; con ratón no cambia nada.
 - **Iniciales de avatar y etiquetas `soft` en tema oscuro** se quedaban entre 4,05 y 4,41 sobre su tinte al 20 %: suben `--kore-destructive-text`, `--kore-success-text` y `--kore-info-text`. En claro, `--kore-success-text` baja un punto por el nuevo verde.
 - **El texto «OFF» de `<x-kore::toggle>`** daba 3,9 sobre el carril.
+- **Pegar «12.500» en `<x-kore::number>` sin decimales** daba 13 en los idiomas con coma decimal (español, pesos chilenos). Ahora, doce mil quinientos.
+- **`<x-kore::upload accept="*/*">`** rechazaba todos los archivos.
 - **`hidden` y `lg:hidden` no ocultaban `<x-kore::navbar>` ni `<x-kore::sidebar>`**: su `display: flex` iba fuera de toda capa y ganaba a las utilidades.
 
 ## [3.1.2] — 2026-11-13

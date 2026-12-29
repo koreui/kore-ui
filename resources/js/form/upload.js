@@ -406,7 +406,9 @@ export default (config = {}) => ({
 
         return tokens.some(token => {
             token = token.toLowerCase();
-            if (token.startsWith('.')) {
+            if (token === '*/*' || token === '*') {
+                return true;
+            } else if (token.startsWith('.')) {
                 // Extension match
                 return fileName.endsWith(token);
             } else if (token.endsWith('/*')) {
@@ -443,13 +445,13 @@ export default (config = {}) => ({
             parts.push((t.maxSize || 'Máximo {size} MB por archivo').replace('{size}', config.maxSize));
         }
         if (config.accept) {
-            const tokens = config.accept.split(',').map(t => t.trim()).filter(Boolean);
+            const tokens = config.accept.split(',').map(t => t.trim()).filter(t => t && t !== '*/*' && t !== '*');
             const labels = tokens.map(t => {
                 if (t.startsWith('.')) return t.slice(1).toUpperCase();
                 if (t.endsWith('/*')) return t.split('/')[0];
                 return t;
             });
-            parts.push(labels.join(', '));
+            if (labels.length) parts.push(labels.join(', '));
         }
         if (config.maxFiles) {
             parts.push(

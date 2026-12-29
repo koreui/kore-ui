@@ -38,9 +38,10 @@ export default (config) => ({
 
     _parse(text) {
         if (!text || !text.trim()) return null;
-        const parts = this._formatter.formatToParts(1234.5);
-        const decSep = parts.find(p => p.type === 'decimal')?.value || '.';
-        const grpSep = parts.find(p => p.type === 'group')?.value || ',';
+        // Con otro formato: sin decimales (`precision: 0`), el de pintar no escribe el separador, y
+        // «12.500» pegado en español se leía como 12,5.
+        const decSep = new Intl.NumberFormat(config.locale || undefined, { minimumFractionDigits: 1 })
+            .formatToParts(1.5).find(p => p.type === 'decimal')?.value || '.';
         let cleaned = text.replace(new RegExp(`[^\\d\\-${decSep === '.' ? '\\.' : decSep}]`, 'g'), '');
         if (decSep !== '.') cleaned = cleaned.replace(decSep, '.');
         const num = parseFloat(cleaned);
