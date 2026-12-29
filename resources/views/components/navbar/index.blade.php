@@ -27,9 +27,8 @@
      de reimplementar el flex de tres columnas. Le pasa role={{ null }}: role="toolbar"
      promete un widget que se recorre con las flechas, y esto es una cabecera. --}}
 <header
-    class="kore-navbar"
+    @class(['kore-navbar', 'border-b border-kore-border' => $bordered])
     data-sticky="{{ $sticky ? 'true' : 'false' }}"
-    @class(['border-b border-kore-border' => $bordered])
 >
     <x-kore::toolbar
         :role="false"

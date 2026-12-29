@@ -73,10 +73,10 @@
     // @props declara —`data-*`, `class`, `style`, `aria-*`, `x-on:*`— no los
     // consumía nadie: se quedaban en el bag y no llegaban al DOM. No daba error,
     // simplemente no existían. Se vuelcan en la raíz del componente.
-    // `id` se excluye porque ya lo usa $fieldId sobre el control, y `wire:model`
-    // porque vive en el input oculto: duplicarlos daría dos ids iguales y dos
+    // `id` se excluye porque ya lo usa $fieldId sobre el control, y `value` y
+    // `wire:model` porque viven en el input oculto: duplicarlos daría dos ids iguales y dos
     // enlaces al mismo modelo.
-    $atributosRaiz = $attributes->whereDoesntStartWith('wire:model')->except(['id']);
+    $atributosRaiz = $attributes->whereDoesntStartWith('wire:model')->except(['id', 'value']);
 @endphp
 
 <x-kore::field
@@ -110,6 +110,7 @@
             x-ref="hiddenInput"
             {{ $wireModelAttr }}
             @if($name) name="{{ $name }}" @endif
+            @if($attributes->has('value')) value="{{ $attributes->get('value') }}" @endif
             id="{{ $fieldId }}"
         />
 

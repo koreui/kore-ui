@@ -107,6 +107,16 @@ describe('la hoja de estilos', function () {
         }
     });
 
+    it('no vuelve a dar valor a un token de duración más adentro', function () {
+        // `--kore-chart-tween` se declaraba en `.kore-chart`, y ahí tapaba el 0ms
+        // heredado del contenedor: los gráficos en vivo no se paraban nunca.
+        preg_match_all('/([^{}]+)\{[^{}]*--kore-chart-tween:/', $this->css, $m);
+
+        foreach ($m[1] as $selector) {
+            expect($selector)->not->toContain('.kore-chart');
+        }
+    });
+
     it('hace lo mismo con prefers-reduced-motion', function () {
         $corte = strpos($this->css, '@media (prefers-reduced-motion: reduce)');
         $bloque = substr($this->css, $corte, 900);

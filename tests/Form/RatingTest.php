@@ -91,3 +91,12 @@ it('shows hint when no error', function () {
 
     $view->assertSee('Select a rating');
 });
+
+it('sin wire:model, `value` pone la nota', function () {
+    // Se quedaba en el contenedor y las estrellas salían vacías: la nota inicial
+    // se lee del input oculto.
+    $html = (string) $this->blade('<x-kore::rating readonly allow-half value="3.5" />');
+
+    expect($html)->toMatch('/<input\s+type="hidden"[^>]*\bvalue="3\.5"/')
+        ->and(substr_count($html, 'value="3.5"'))->toBe(1);
+});

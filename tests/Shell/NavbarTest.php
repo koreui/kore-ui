@@ -65,3 +65,10 @@ it('lets the toolbar drop its role with false, since null falls back to the defa
     $this->blade('<x-kore::toolbar :role="false">x</x-kore::toolbar>')
         ->assertDontSee('role=', false);
 });
+
+it('lleva su clase y su borde en un solo atributo', function () {
+    // Con dos `class` en la etiqueta, el navegador se queda con el primero y el
+    // borde no salía nunca.
+    expect((string) $this->blade('<x-kore::navbar bordered>x</x-kore::navbar>'))
+        ->toMatch('/<header\s+class="kore-navbar border-b border-kore-border"\s+data-sticky="true"\s*>/');
+});
