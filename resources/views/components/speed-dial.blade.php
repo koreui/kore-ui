@@ -58,10 +58,10 @@
     };
 
     $colorClasses = match($color) {
-        'primary' => 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90',
+        'primary' => 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover',
         'secondary' => 'bg-kore-secondary text-kore-secondary-fg hover:bg-kore-secondary/80',
-        'destructive' => 'bg-kore-destructive text-kore-destructive-fg hover:bg-kore-destructive/90',
-        default => 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90',
+        'destructive' => 'bg-kore-destructive text-kore-destructive-fg hover:bg-kore-destructive-hover',
+        default => 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover',
     };
 
     $tooltipPosition = match($direction) {

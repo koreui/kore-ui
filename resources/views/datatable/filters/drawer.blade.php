@@ -99,7 +99,7 @@
                     <button
                         type="button"
                         x-on:click="filtersOpen = false"
-                        class="flex-1 inline-flex items-center justify-center rounded-kore-md bg-kore-primary px-3 py-2 text-sm font-medium text-kore-primary-fg hover:bg-kore-primary/90 kore-transition"
+                        class="flex-1 inline-flex items-center justify-center rounded-kore-md bg-kore-primary px-3 py-2 text-sm font-medium text-kore-primary-fg hover:bg-kore-primary-hover kore-transition"
                     >
                         {{ $translations['apply'] ?? 'Aplicar' }}
                     </button>

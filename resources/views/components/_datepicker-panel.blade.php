@@ -186,7 +186,7 @@
                                 x-on:click="goToMonth(mi)"
                                 x-text="month"
                                 class="py-2 text-sm rounded-kore-sm kore-transition hover:bg-kore-muted text-kore-fg"
-                                x-bind:class="{ 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90': viewDate.getMonth() === mi }"
+                                x-bind:class="{ 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover': viewDate.getMonth() === mi }"
                             ></button>
                         </template>
                     </div>
@@ -201,7 +201,7 @@
                                 x-on:click="goToYear(year)"
                                 x-text="year"
                                 class="py-2 text-sm rounded-kore-sm kore-transition hover:bg-kore-muted text-kore-fg"
-                                x-bind:class="{ 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90': viewDate.getFullYear() === year }"
+                                x-bind:class="{ 'bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover': viewDate.getFullYear() === year }"
                             ></button>
                         </template>
                     </div>
@@ -321,7 +321,7 @@
                 <button
                     type="button"
                     x-on:click="confirm()"
-                    class="px-3 py-1.5 text-sm rounded-kore-md bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90 kore-transition"
+                    class="px-3 py-1.5 text-sm rounded-kore-md bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover kore-transition"
                 >
                     {{ config('kore-ui.form.translations.apply', 'Aplicar') }}
                 </button>

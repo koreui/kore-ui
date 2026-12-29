@@ -127,25 +127,22 @@ Las plantillas de la librería nombran estas utilidades en vez de repetir sus re
 
 ## Contraste de los colores sólidos
 
-Con su texto claro, cuatro colores de marca quedan por debajo del 4,5:1 que pide
-WCAG AA para texto normal: `primary` 4,41 · `destructive` 4,39 · `info` 3,42 ·
-`success` 3,17 (medido en el tema claro). Se conservan así a propósito, porque
-son los colores de la marca; afecta a botones, badges, alerts y chips en
-variante `solid`.
+El texto de botones, badges, alerts y chips en variante `solid` pasa el 4,5:1
+que pide WCAG AA, en los dos temas y también con el ratón encima. Al pasar el
+ratón el color se oscurece (`bg-kore-primary-hover` y sus hermanas): sale del
+token base, así que si cambias `--kore-primary` no hay que tocar nada más.
 
-Quien necesite AA estricto puede oscurecerlos en su CSS:
+Los cuatro tonos se oscurecieron para llegar. Si prefieres los de antes, son
+estos; con texto normal quedan por debajo de AA:
 
 ```css
 :root {
-    --kore-primary: oklch(0.54 0.25 250);      /* 4,57 */
-    --kore-destructive: oklch(0.56 0.25 27);   /* 4,63 */
-    --kore-success: oklch(0.52 0.19 145);      /* 4,72 */
-    --kore-info: oklch(0.55 0.15 250);         /* 4,57 */
+    --kore-primary: oklch(0.55 0.25 250);      /* 4,41 */
+    --kore-destructive: oklch(0.58 0.25 27);   /* 4,39 */
+    --kore-success: oklch(0.62 0.19 145);      /* 3,17 */
+    --kore-info: oklch(0.62 0.15 250);         /* 3,42 */
 }
 ```
 
-Son las luminosidades medidas en un navegador contra el texto real de los
-sólidos (`oklch(0.98 0 0)`); la demo las compara en `/e2e/presentacion/solid`.
-
-Las variantes `soft` y `outline` no tienen este problema: usan los tokens
-`--kore-*-text`, que sí están calibrados para AA.
+Las variantes `soft` y `outline` usan los tokens `--kore-*-text`, calibrados para
+leerse sobre su propio tinte al 10 % y al 20 %.

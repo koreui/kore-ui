@@ -77,7 +77,7 @@
         {{-- Visual track: label wraps the native checkbox --}}
         <label
             class="{{ $trackSize }} group relative inline-flex shrink-0 rounded-full border-2 border-transparent
-                   bg-kore-input hover:bg-kore-input-hover has-[:checked]:bg-kore-primary has-[:checked]:hover:bg-kore-primary/90
+                   bg-kore-input hover:bg-kore-input-hover has-[:checked]:bg-kore-primary has-[:checked]:hover:bg-kore-primary-hover
                    kore-transition-base kore-focus-within
                    {{ $disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}"
         >
@@ -107,7 +107,7 @@
                 <span aria-hidden="true" class="absolute inset-0 hidden peer-checked:flex items-center {{ $onOffSize }} font-medium text-kore-primary-fg">
                     <span class="ml-1.5">{{ $onLabel }}</span>
                 </span>
-                <span aria-hidden="true" class="absolute inset-0 flex peer-checked:hidden items-center justify-end {{ $onOffSize }} font-medium text-kore-muted-fg">
+                <span aria-hidden="true" class="absolute inset-0 flex peer-checked:hidden items-center justify-end {{ $onOffSize }} font-medium text-kore-fg">
                     <span class="mr-1.5">{{ $offLabel }}</span>
                 </span>
             @endif

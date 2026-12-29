@@ -59,9 +59,9 @@
                    border border-transparent shadow-kore-solid
                    kore-transition kore-focus kore-press sm:w-auto
                    @if(in_array($type, ['warning', 'error']))
-                       bg-kore-destructive text-kore-destructive-fg hover:bg-kore-destructive/90
+                       bg-kore-destructive text-kore-destructive-fg hover:bg-kore-destructive-hover
                    @else
-                       bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90
+                       bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover
                    @endif"
         >
             {{ $confirmText }}

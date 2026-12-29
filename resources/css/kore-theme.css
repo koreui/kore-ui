@@ -28,6 +28,14 @@
   --color-kore-ring: var(--kore-ring);
   --color-kore-surface: var(--kore-surface);
   --color-kore-surface-fg: var(--kore-surface-fg);
+  /* El sólido con el ratón encima. Oscurece en vez de transparentar: al 90 %
+     sobre un fondo claro el color se aclaraba y su texto bajaba de 4,5. Sale del
+     color base, así que sigue al tema de cada aplicación sin otro token. */
+  --color-kore-primary-hover: color-mix(in oklab, var(--kore-primary) 90%, black);
+  --color-kore-destructive-hover: color-mix(in oklab, var(--kore-destructive) 90%, black);
+  --color-kore-success-hover: color-mix(in oklab, var(--kore-success) 90%, black);
+  --color-kore-warning-hover: color-mix(in oklab, var(--kore-warning) 90%, black);
+  --color-kore-info-hover: color-mix(in oklab, var(--kore-info) 90%, black);
   --color-kore-chart-1: var(--kore-chart-1);
   --color-kore-chart-2: var(--kore-chart-2);
   --color-kore-chart-3: var(--kore-chart-3);
@@ -81,7 +89,7 @@
       1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1
     );
     --kore-spring-duration: 500ms;
-    --kore-primary: oklch(0.55 0.25 250);
+    --kore-primary: oklch(0.54 0.25 250);
     --kore-primary-fg: oklch(0.98 0 0);
     /* Ver la nota de --kore-warning-text, más abajo: el mismo problema y la
        misma solución, extendida al resto de la paleta. */
@@ -90,12 +98,12 @@
     --kore-secondary-fg: oklch(0.21 0.02 260);
     --kore-accent: oklch(0.945 0.008 260);
     --kore-accent-fg: oklch(0.21 0.02 260);
-    --kore-destructive: oklch(0.58 0.25 27);
+    --kore-destructive: oklch(0.56 0.25 27);
     --kore-destructive-fg: oklch(0.98 0 0);
     --kore-destructive-text: oklch(0.45 0.25 27);
-    --kore-success: oklch(0.62 0.19 145);
+    --kore-success: oklch(0.52 0.19 145);
     --kore-success-fg: oklch(0.98 0 0);
-    --kore-success-text: oklch(0.47 0.19 145);
+    --kore-success-text: oklch(0.46 0.19 145);
     --kore-warning: oklch(0.75 0.18 85);
     --kore-warning-fg: oklch(0.20 0 0);
     /* Tono más oscuro para usar el color COMO TEXTO sobre fondos claros o
@@ -114,7 +122,7 @@
        puro (0.985), y sobre él el tinte queda algo más oscuro: las iniciales
        del avatar se quedaban en 4,45. */
     --kore-warning-text: oklch(0.51 0.13 85);
-    --kore-info: oklch(0.62 0.15 250);
+    --kore-info: oklch(0.55 0.15 250);
     --kore-info-fg: oklch(0.98 0 0);
     --kore-info-text: oklch(0.49 0.15 250);
     /* Los neutros llevan un tinte: el mismo matiz del primario (260) con un croma
@@ -143,7 +151,7 @@
        campo tiene que leerse como algo en lo que se escribe, no como una caja. */
     --kore-input: oklch(0.885 0.007 260);
     --kore-input-hover: oklch(0.80 0.012 260);
-    --kore-ring: oklch(0.55 0.25 250);
+    --kore-ring: oklch(0.54 0.25 250);
     --kore-surface: oklch(1 0 0);
     --kore-surface-fg: oklch(0.17 0.012 260);
     /* El fondo de un campo. Token propio porque --kore-bg ya no vale: con la
@@ -333,18 +341,19 @@
     --kore-destructive: oklch(0.55 0.25 27);
     --kore-destructive-fg: oklch(0.98 0 0);
     /* En oscuro hay que SUBIR la luminosidad, no bajarla: el fondo tintado es
-       oscuro. Medido: el color base daba 3,83. */
-    --kore-destructive-text: oklch(0.64 0.25 27);
-    --kore-success: oklch(0.58 0.19 145);
+       oscuro. Medido sobre el tinte al 20 % encima de la superficie más clara
+       del tema: es la primera que pasa 4,5. */
+    --kore-destructive-text: oklch(0.70 0.25 27);
+    --kore-success: oklch(0.52 0.19 145);
     --kore-success-fg: oklch(0.98 0 0);
-    --kore-success-text: oklch(0.61 0.19 145);
+    --kore-success-text: oklch(0.63 0.19 145);
     --kore-warning: oklch(0.70 0.18 85);
     --kore-warning-fg: oklch(0.20 0 0);
     /* On dark surfaces the tinted bg is dark, so warning text must be lighter. */
     --kore-warning-text: oklch(0.84 0.15 85);
-    --kore-info: oklch(0.58 0.15 250);
+    --kore-info: oklch(0.55 0.15 250);
     --kore-info-fg: oklch(0.98 0 0);
-    --kore-info-text: oklch(0.62 0.15 250);
+    --kore-info-text: oklch(0.65 0.15 250);
     --kore-bg: oklch(0.13 0.005 260);
     --kore-fg: oklch(0.94 0.005 260);
     /* Más oscuro que en claro, no más claro: la página ya es oscura y el velo
@@ -1257,6 +1266,13 @@
   isolation: isolate;
 }
 
+/* En su capa, para que `hidden` o `lg:hidden` puestos en la etiqueta las oculten:
+   una regla sin capa gana a cualquier utilidad. */
+@layer components {
+  .kore-sidebar,
+  .kore-navbar { display: flex; }
+}
+
 /* --- Sidebar --- */
 
 .kore-sidebar {
@@ -1264,7 +1280,6 @@
   top: 0;
   bottom: 0;
   z-index: var(--kore-sidebar-z);
-  display: flex;
   flex-direction: column;
   width: var(--kore-sidebar-current);
   overflow-x: hidden;
@@ -1710,7 +1725,6 @@
 
 .kore-navbar {
   z-index: var(--kore-navbar-z);
-  display: flex;
   align-items: center;
   min-height: var(--kore-navbar-height);
   background-color: var(--kore-surface);

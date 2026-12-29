@@ -103,7 +103,7 @@
                     <button
                         @click="executeOption(toast, 'confirm')"
                         class="inline-flex items-center rounded-kore-md px-2.5 py-1.5 text-xs font-medium
-                               bg-kore-primary text-kore-primary-fg hover:bg-kore-primary/90 kore-transition"
+                               bg-kore-primary text-kore-primary-fg hover:bg-kore-primary-hover kore-transition"
                         x-text="toast.options.confirm.text"
                     ></button>
                 </div>
