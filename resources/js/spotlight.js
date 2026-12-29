@@ -504,7 +504,7 @@ export default function KoreSpotlight(initialItems = [], config = {}) {
         },
 
         addToHistory(item) {
-            if (!item.id || !item.name) return;
+            if (!this.config.showRecent || !item.id || !item.name) return;
             const history = this.getHistory().filter(h => h.id !== item.id);
             history.unshift({
                 id: item.id,

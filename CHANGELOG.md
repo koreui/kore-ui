@@ -24,6 +24,7 @@ y el proyecto usa [Semantic Versioning](https://semver.org/lang/es/).
 - **`hidden` y `lg:hidden` no ocultaban `<x-kore::navbar>` ni `<x-kore::sidebar>`**: su `display: flex` iba fuera de toda capa y ganaba a las utilidades.
 - **`<x-kore::navbar>` no pintaba su borde inferior**: escribía dos veces el atributo `class` y el navegador ignora el segundo.
 - **Los gráficos en vivo seguían moviéndose con el movimiento apagado**, también con `prefers-reduced-motion`: `--kore-chart-tween` se declaraba en el propio gráfico y tapaba el `0ms`.
+- **`<x-kore::spotlight :show-recent="false">` seguía guardando el historial** en el navegador.
 - **`<x-kore::rating value="3.5">` salía con las estrellas vacías** sin `wire:model`.
 
 ## [3.1.2] — 2026-11-13

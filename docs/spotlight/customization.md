@@ -97,7 +97,7 @@ El historial se guarda en `localStorage` con la clave `kore-spotlight-history`. 
 - `icon` — nombre del ícono
 - `at` — timestamp de uso
 
-Para deshabilitar: `:show-recent="false"`.
+Para deshabilitar: `:show-recent="false"`. No se muestra ni se guarda.
 
 Para limpiar programáticamente desde el componente:
 
