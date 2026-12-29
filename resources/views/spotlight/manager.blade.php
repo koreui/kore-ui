@@ -77,7 +77,7 @@
                     autocorrect="off"
                     autocapitalize="off"
                     spellcheck="false"
-                    class="flex-1 bg-transparent text-kore-fg placeholder:text-kore-muted-fg text-sm outline-none min-w-0"
+                    class="flex-1 bg-transparent text-kore-fg placeholder:text-kore-muted-fg text-sm pointer-coarse:text-base outline-none min-w-0"
                 >
 
                 {{-- Loading spinner --}}

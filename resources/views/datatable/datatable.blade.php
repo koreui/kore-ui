@@ -464,7 +464,7 @@
                                                             x-on:keydown.enter.prevent="$wire.updateCell(@js((string) $rowId), @js($column->getField()), $el.value); editing = false"
                                                             x-on:keydown.escape.prevent="editing = false"
                                                             x-on:blur="if(editing) { $wire.updateCell(@js((string) $rowId), @js($column->getField()), $el.value); editing = false }"
-                                                            class="w-full text-sm px-2 py-1 kore-control"
+                                                            class="w-full text-sm pointer-coarse:text-base px-2 py-1 kore-control"
                                                             rows="2"
                                                         >{{ $rawValue }}</textarea>
                                                     @elseif($column->getEditableComponent() === 'select')
@@ -473,7 +473,7 @@
                                                             x-on:change="$wire.updateCell(@js((string) $rowId), @js($column->getField()), $el.value); editing = false"
                                                             x-on:keydown.escape.prevent="editing = false"
                                                             x-on:blur="if(editing) { editing = false }"
-                                                            class="w-full text-sm px-2 py-1 kore-control"
+                                                            class="w-full text-sm pointer-coarse:text-base px-2 py-1 kore-control"
                                                         >
                                                             @foreach($column->getEditableOptions() as $optValue => $optLabel)
                                                                 <option value="{{ $optValue }}" @selected($optValue == $rawValue)>{{ $optLabel }}</option>
@@ -488,7 +488,7 @@
                                                             x-on:keydown.enter.prevent="$wire.updateCell(@js((string) $rowId), @js($column->getField()), $el.value); editing = false"
                                                             x-on:keydown.escape.prevent="editing = false"
                                                             x-on:blur="if(editing) { $wire.updateCell(@js((string) $rowId), @js($column->getField()), $el.value); editing = false }"
-                                                            class="w-full text-sm px-2 py-1 kore-control"
+                                                            class="w-full text-sm pointer-coarse:text-base px-2 py-1 kore-control"
                                                         />
                                                     @endif
                                                 </div>

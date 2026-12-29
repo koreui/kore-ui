@@ -7,6 +7,20 @@ y el proyecto usa [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [Sin publicar]
+
+### Changed
+
+- **Los colores sólidos llegan a AA (4,5:1).** Se habían dejado por debajo a propósito (ver 2.x); se cambia esa decisión. En claro: `primary` 0.55 → 0.54 (4,41 → 4,57), `destructive` 0.58 → 0.56 (4,39 → 4,63), `success` 0.62 → 0.52 (3,17 → 4,72), `info` 0.62 → 0.55 (3,42 → 4,57). En oscuro: `success` 0.58 → 0.52 e `info` 0.58 → 0.55. Los que más se notan son el verde y el azul informativo. `docs/theme/design-tokens.md` trae los valores anteriores para quien los prefiera.
+- **Al pasar el ratón, un sólido se oscurece en vez de transparentarse.** Al 90 % sobre un fondo claro el color se aclaraba y el texto volvía a bajar de 4,5. Las clases nuevas `bg-kore-{color}-hover` salen del token base con `color-mix`.
+
+### Fixed
+
+- **El iPhone hacía zoom al entrar en un campo**, y no lo deshacía al salir: Safari lo hace con letra de menos de 16 px, y los tamaños `sm` y `md` son de 12 y 14. Con puntero táctil todos los campos suben a 16 px; con ratón no cambia nada.
+- **Iniciales de avatar y etiquetas `soft` en tema oscuro** se quedaban entre 4,05 y 4,41 sobre su tinte al 20 %: suben `--kore-destructive-text`, `--kore-success-text` y `--kore-info-text`. En claro, `--kore-success-text` baja un punto por el nuevo verde.
+- **El texto «OFF» de `<x-kore::toggle>`** daba 3,9 sobre el carril.
+- **`hidden` y `lg:hidden` no ocultaban `<x-kore::navbar>` ni `<x-kore::sidebar>`**: su `display: flex` iba fuera de toda capa y ganaba a las utilidades.
+
 ## [3.1.2] — 2026-11-13
 
 ### Fixed

@@ -272,7 +272,7 @@
                 x-on:paste="alPegar($event)"
                 x-on:drop="alSoltar($event)"
                 x-bind:class="pantallaCompleta && 'flex-1'"
-                class="kore-prose px-3 py-2 text-sm text-kore-fg outline-none overflow-y-auto"
+                class="kore-prose px-3 py-2 text-sm pointer-coarse:text-base text-kore-fg outline-none overflow-y-auto"
                 {{-- En OBJETO, no en cadena. Con una cadena Alpine reescribe el atributo
                      `style` entero: la cadena vacía de «no estoy a pantalla completa»
                      borraba el `min-height` de abajo y el área de escritura se quedaba
@@ -353,7 +353,7 @@
                 x-model="urlEnlace"
                 x-on:keydown.enter.prevent="aplicarEnlace()"
                 placeholder="{{ $tr('url_placeholder', 'https://') }}"
-                class="flex-1 basis-40 min-w-0 rounded-kore-sm border border-kore-input bg-kore-bg px-2 py-1 text-sm text-kore-fg kore-focus"
+                class="flex-1 basis-40 min-w-0 rounded-kore-sm border border-kore-input bg-kore-bg px-2 py-1 text-sm pointer-coarse:text-base text-kore-fg kore-focus"
             />
             <button type="button" x-on:click="aplicarEnlace()" class="rounded-kore-sm bg-kore-primary px-3 py-1.5 text-xs font-medium text-kore-primary-fg min-h-6">
                 {{ $tr('apply', 'Aplicar') }}

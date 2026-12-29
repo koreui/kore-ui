@@ -55,7 +55,7 @@
     $tElegir = config('kore-ui.ui.translations.transfer_select', 'Elegir :item');
 
     $panelClass = 'flex flex-col rounded-kore-lg border border-kore-border bg-kore-surface overflow-hidden';
-    $searchClass = 'w-full border-0 border-b border-kore-border bg-transparent px-3 py-2 text-sm text-kore-fg placeholder:text-kore-muted-fg outline-none kore-transition focus:border-kore-ring';
+    $searchClass = 'w-full border-0 border-b border-kore-border bg-transparent px-3 py-2 text-sm pointer-coarse:text-base text-kore-fg placeholder:text-kore-muted-fg outline-none kore-transition focus:border-kore-ring';
     $rowClass = 'flex items-center gap-2 px-3 py-2 text-sm cursor-pointer hover:bg-kore-muted/50 kore-transition';
     $moveBtnClass = 'inline-flex items-center justify-center size-8 rounded-kore-md border border-kore-border text-kore-muted-fg enabled:hover:bg-kore-muted enabled:hover:text-kore-fg disabled:opacity-40 disabled:cursor-not-allowed kore-transition';
     // Solo lectura: las dos listas se leen y se buscan —buscar no es editar—,

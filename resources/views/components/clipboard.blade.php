@@ -50,7 +50,7 @@
                    value="{{ $text }}"
                    readonly
                    @unless($label) aria-label="{{ $copiar }}" @endunless
-                   class="flex-1 px-3 py-2 text-sm bg-transparent text-kore-fg outline-none min-w-0" />
+                   class="flex-1 px-3 py-2 text-sm pointer-coarse:text-base bg-transparent text-kore-fg outline-none min-w-0" />
             <button type="button" x-on:click="copy()"
                     x-bind:aria-label="copied ? @js($copiado) : @js($copiar)"
                     class="px-3 border-l border-kore-input hover:bg-kore-muted focus-visible:bg-kore-muted outline-none kore-transition flex items-center">

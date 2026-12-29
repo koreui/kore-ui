@@ -40,7 +40,7 @@
     $fieldId = $attributes->get('id', \KoreUi\Core\Support\IdContext::para($name));
 
     $inputSize = match($size) {
-        'sm' => 'size-8 text-sm',
+        'sm' => 'size-8 text-sm pointer-coarse:text-base',
         'lg' => 'size-12 text-lg',
         default => 'size-10 text-base',
     };

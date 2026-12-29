@@ -31,6 +31,6 @@
         @isset($fieldId) id="{{ $fieldId }}" @endisset
         placeholder="{{ $props['placeholder'] }}"
         wire:model.live.debounce.{{ $props['debounce'] }}ms="filters.{{ $key }}"
-        class="block w-full kore-control text-xs py-1.5 px-2.5 pl-8"
+        class="block w-full kore-control text-xs pointer-coarse:text-base py-1.5 px-2.5 pl-8"
     />
 </div>

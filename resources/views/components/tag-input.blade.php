@@ -42,9 +42,9 @@
     $fieldId = $attributes->get('id', \KoreUi\Core\Support\IdContext::para($name));
 
     $sizeClasses = match($size) {
-        'sm' => 'text-xs py-0.5 px-2 min-h-(--kore-control-sm)',
+        'sm' => 'text-xs pointer-coarse:text-base py-0.5 px-2 min-h-(--kore-control-sm)',
         'lg' => 'text-base py-1.5 px-3 min-h-(--kore-control-lg)',
-        default => 'text-sm py-1 px-2.5 min-h-(--kore-control-md)',
+        default => 'text-sm pointer-coarse:text-base py-1 px-2.5 min-h-(--kore-control-md)',
     };
 
     $chipSize = match($size) {
@@ -133,7 +133,7 @@
             type="text"
             x-ref="textInput"
             id="{{ $fieldId }}"
-            class="flex-1 min-w-[80px] bg-transparent border-0 outline-none p-0 text-kore-fg placeholder:text-kore-muted-fg {{ match($size) { 'sm' => 'text-xs', 'lg' => 'text-base', default => 'text-sm' } }}"
+            class="flex-1 min-w-[80px] bg-transparent border-0 outline-none p-0 text-kore-fg placeholder:text-kore-muted-fg {{ match($size) { 'sm' => 'text-xs pointer-coarse:text-base', 'lg' => 'text-base', default => 'text-sm pointer-coarse:text-base' } }}"
             @if($placeholder) placeholder="{{ $placeholder }}" @endif
             @if($disabled) disabled @endif
             @if($readonly) readonly @endif

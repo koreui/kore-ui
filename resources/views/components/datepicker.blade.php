@@ -70,9 +70,9 @@
     $fieldId = $attributes->get('id', \KoreUi\Core\Support\IdContext::para($name));
 
     $sizeClasses = match($size) {
-        'sm' => 'text-xs py-1.5 px-2.5',
+        'sm' => 'text-xs pointer-coarse:text-base py-1.5 px-2.5',
         'lg' => 'text-base py-2.5 px-3.5',
-        default => 'text-sm py-2 px-3',
+        default => 'text-sm pointer-coarse:text-base py-2 px-3',
     };
 
     $iconSizeClasses = match($size) {

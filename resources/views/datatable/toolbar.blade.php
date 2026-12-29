@@ -132,7 +132,7 @@
                 <select
                     wire:model.live="perPage"
                     aria-label="{{ $translations['per_page'] ?? 'Por página' }}"
-                    class="text-[0.8125rem] py-0 pl-2 pr-7 min-h-(--kore-control-sm) kore-control"
+                    class="text-[0.8125rem] pointer-coarse:text-base py-0 pl-2 pr-7 min-h-(--kore-control-sm) kore-control"
                 >
                     @foreach($perPageOptions as $option)
                         <option value="{{ $option }}" @selected(($perPage ?? null) == $option)>{{ $option }}</option>

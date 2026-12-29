@@ -71,9 +71,9 @@
     };
 
     $sizeClasses = match($size) {
-        'sm' => 'text-xs py-1.5 px-2.5',
+        'sm' => 'text-xs pointer-coarse:text-base py-1.5 px-2.5',
         'lg' => 'text-base py-2.5 px-3.5',
-        default => 'text-sm py-2 px-3',
+        default => 'text-sm pointer-coarse:text-base py-2 px-3',
     };
 
     $iconSize = match($size) {
@@ -219,14 +219,14 @@
                             x-model="customHex"
                             placeholder="#000000"
                             aria-label="{{ config('kore-ui.form.translations.custom_color', 'Color personalizado') }}"
-                            class="flex-1 min-w-0 text-sm rounded-kore-sm px-2 py-1 kore-control"
+                            class="flex-1 min-w-0 text-sm pointer-coarse:text-base rounded-kore-sm px-2 py-1 kore-control"
                             x-on:keydown.enter.prevent="applyCustom()"
                             maxlength="7"
                         />
                         <button
                             type="button"
                             x-on:click="applyCustom()"
-                            class="text-sm font-medium px-2.5 py-1 rounded-kore-sm border border-transparent bg-kore-primary text-kore-primary-fg shadow-kore-solid hover:bg-kore-primary/90 kore-transition kore-focus kore-press"
+                            class="text-sm font-medium px-2.5 py-1 rounded-kore-sm border border-transparent bg-kore-primary text-kore-primary-fg shadow-kore-solid hover:bg-kore-primary-hover kore-transition kore-focus kore-press"
                         >
                             {{ config('kore-ui.form.translations.apply', 'Aplicar') }}
                         </button>
@@ -283,14 +283,14 @@
                                 x-model="customHex"
                                 placeholder="#000000"
                                 aria-label="{{ config('kore-ui.form.translations.custom_color', 'Color personalizado') }}"
-                                class="flex-1 min-w-0 text-sm rounded-kore-sm px-2 py-1 kore-control"
+                                class="flex-1 min-w-0 text-sm pointer-coarse:text-base rounded-kore-sm px-2 py-1 kore-control"
                                 x-on:keydown.enter.prevent="applyCustom()"
                                 maxlength="7"
                             />
                             <button
                                 type="button"
                                 x-on:click="applyCustom()"
-                                class="text-sm font-medium px-2.5 py-1 rounded-kore-sm border border-transparent bg-kore-primary text-kore-primary-fg shadow-kore-solid hover:bg-kore-primary/90 kore-transition kore-focus kore-press"
+                                class="text-sm font-medium px-2.5 py-1 rounded-kore-sm border border-transparent bg-kore-primary text-kore-primary-fg shadow-kore-solid hover:bg-kore-primary-hover kore-transition kore-focus kore-press"
                             >
                                 {{ config('kore-ui.form.translations.apply', 'Aplicar') }}
                             </button>

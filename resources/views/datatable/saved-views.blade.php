@@ -67,12 +67,12 @@
                 wire:keydown.enter="saveCurrentView"
                 maxlength="60"
                 placeholder="{{ $t['view_name'] ?? 'Nombre' }}"
-                class="flex-1 min-w-0 kore-control text-xs py-1.5 px-2.5"
+                class="flex-1 min-w-0 kore-control text-xs pointer-coarse:text-base py-1.5 px-2.5"
             />
             <button
                 type="button"
                 wire:click="saveCurrentView"
-                class="shrink-0 inline-flex items-center justify-center rounded-kore-md bg-kore-primary px-2.5 py-1.5 text-xs font-medium text-kore-primary-fg hover:bg-kore-primary/90 kore-transition"
+                class="shrink-0 inline-flex items-center justify-center rounded-kore-md bg-kore-primary px-2.5 py-1.5 text-xs font-medium text-kore-primary-fg hover:bg-kore-primary-hover kore-transition"
             >
                 {{ $t['save'] ?? 'Guardar' }}
             </button>

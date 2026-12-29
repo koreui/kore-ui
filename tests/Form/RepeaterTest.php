@@ -73,7 +73,7 @@ it('el tamaño llega a los campos de las filas', function () {
     $campos = ':fields="[[\'key\' => \'nombre\']]"';
 
     expect((string) $this->blade('<x-kore::repeater label="P" name="p" size="sm" '.$campos.' />'))
-        ->toContain('text-xs py-1.5 px-2.5');
+        ->toContain('text-xs pointer-coarse:text-base py-1.5 px-2.5');
 
     expect((string) $this->blade('<x-kore::repeater label="P" name="p" size="lg" '.$campos.' />'))
         ->toContain('text-base py-2.5 px-3.5');

@@ -63,7 +63,7 @@
                             este campo. --}}
                        aria-label="{{ $filterPlaceholder }}"
                        placeholder="{{ $filterPlaceholder }}"
-                       class="w-full pl-9 pr-3 py-2 text-sm kore-control" />
+                       class="w-full pl-9 pr-3 py-2 text-sm pointer-coarse:text-base kore-control" />
             </div>
         </div>
     @endif
