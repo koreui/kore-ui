@@ -7,7 +7,7 @@ y el proyecto usa [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
-## [Sin publicar]
+## [3.2.0] — 2026-12-29
 
 ### Changed
 
