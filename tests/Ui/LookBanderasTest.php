@@ -71,11 +71,14 @@ it('y la sección del componente puede devolvérselas a uno', function () {
 
 it('el borde de la tabla ya no es un interruptor que no enciende nada', function () {
     // Estaba declarado como prop desde el principio y no lo leía nadie.
-    $this->blade('<x-kore::table :headers="[\'A\']" :rows="[[\'A\' => 1]]" bordered />')
-        ->assertSee('[&_td]:border-r', false);
+    // Desde Laravel 12.78, `@class` escapa el `&`: se compara como lo lee el navegador.
+    $html = fn (string $blade) => html_entity_decode((string) $this->blade($blade));
 
-    $this->blade('<x-kore::table :headers="[\'A\']" :rows="[[\'A\' => 1]]" />')
-        ->assertDontSee('[&_td]:border-r', false);
+    expect($html('<x-kore::table :headers="[\'A\']" :rows="[[\'A\' => 1]]" bordered />'))
+        ->toContain('[&_td]:border-r');
+
+    expect($html('<x-kore::table :headers="[\'A\']" :rows="[[\'A\' => 1]]" />'))
+        ->not->toContain('[&_td]:border-r');
 });
 
 it('el relleno de la tarjeta también se puede quitar desde la configuración', function () {
